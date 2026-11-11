@@ -61,8 +61,8 @@ const PrivacyModal: React.FC<PrivacyModalProps> = ({ isOpen, onClose }) => {
             {/* Header */}
             <div className="p-6 border-b border-zinc-100 flex justify-between items-center bg-zinc-50/50">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 bg-black text-white rounded-lg">
-                  <ShieldAlert className="w-5 h-5 text-emerald-400" />
+                <div className="p-2 bg-zinc-950 text-white rounded-lg">
+                  <ShieldAlert className="w-5 h-5 text-[#06B6D4]" />
                 </div>
                 <div>
                   <h2 id="privacy-modal-title" className="text-xl font-bold font-display text-zinc-950">Privacy Policy</h2>

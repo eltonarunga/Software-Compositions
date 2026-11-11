@@ -322,7 +322,7 @@ const App: React.FC = () => {
                 onClick={() => setIsShareOpen(true)} 
                 className="text-zinc-700 hover:text-black transition-colors flex items-center gap-1.5 px-3 py-1.5 bg-zinc-100 hover:bg-zinc-200/80 rounded-md border border-zinc-200/60"
               >
-                <Share2 className="w-3.5 h-3.5 text-emerald-600" /> SHARE CARD
+                <Share2 className="w-3.5 h-3.5 text-[#0891B2]" /> SHARE CARD
               </button>
               <button 
                 id="footer-terms-btn"
@@ -354,9 +354,9 @@ const App: React.FC = () => {
             onClick={scrollToTop}
             aria-label="Scroll back to top"
             title="Back to Top"
-            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-black text-white shadow-lg hover:bg-zinc-800 hover:scale-105 active:scale-95 transition-all border border-zinc-700 focus:ring-2 focus:ring-black"
+            className="fixed bottom-6 right-6 z-40 p-3 rounded-full bg-zinc-950 text-white shadow-lg hover:bg-zinc-800 hover:scale-105 active:scale-95 transition-all border border-zinc-800 hover:border-[#06B6D4]/50 focus:ring-2 focus:ring-[#06B6D4]"
           >
-            <ArrowUp className="w-5 h-5" />
+            <ArrowUp className="w-5 h-5 text-zinc-100" />
           </motion.button>
         )}
       </AnimatePresence>

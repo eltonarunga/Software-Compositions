@@ -6,9 +6,9 @@ html {
   text-rendering: optimizeLegibility;
 }
 
-/* Accessible focus styling */
+/* Accessible focus styling with Cyan Mint accent */
 :focus-visible {
-  outline: 2px solid #18181b;
+  outline: 2px solid #06B6D4;
   outline-offset: 2px;
 }
 

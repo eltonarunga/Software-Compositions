@@ -74,7 +74,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search matching projects, frameworks, dentistry tech, or features..."
-            className="w-full bg-zinc-50 hover:bg-zinc-100/50 focus:bg-white border border-zinc-200 rounded-xl pl-11 pr-10 py-3.5 text-sm text-zinc-950 placeholder-zinc-400 focus:ring-2 focus:ring-black/10 focus:border-black transition-all font-medium"
+            className="w-full bg-zinc-50 hover:bg-zinc-100/60 focus:bg-white border border-zinc-200 rounded-xl pl-11 pr-10 py-3.5 text-sm text-zinc-950 placeholder-zinc-400 focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all font-medium"
             aria-label="Search software compositions"
           />
           {searchTerm && (
@@ -98,14 +98,14 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
             aria-controls="detailed-filters-section"
             className={`w-full md:w-auto flex items-center justify-center gap-2 px-5 py-3.5 text-sm font-semibold rounded-xl border transition-all duration-200 ${
               isDetailedFiltersOpen || selectedTags.length > 0 || selectedAiTools.length > 0
-                ? 'bg-black text-white border-black shadow-sm'
+                ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm'
                 : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-400'
             }`}
           >
             <SlidersHorizontal className="w-4 h-4" />
             <span>More Filters</span>
             {(selectedTags.length > 0 || selectedAiTools.length > 0) && (
-              <span className="flex items-center justify-center w-5 h-5 text-[10px] font-black bg-emerald-500 text-white rounded-full">
+              <span className="flex items-center justify-center w-5 h-5 text-[10px] font-black bg-[#06B6D4] text-zinc-950 rounded-full font-mono">
                 {selectedTags.length + selectedAiTools.length}
               </span>
             )}
@@ -139,10 +139,13 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                 aria-pressed={isActive}
                 className={`relative px-4 py-2 text-xs font-bold rounded-lg uppercase tracking-tight transition-all duration-300 border ${
                   isActive
-                    ? 'bg-black text-white border-black shadow-sm shadow-black/5 z-10 font-bold'
-                    : 'bg-zinc-50 text-zinc-600 border-zinc-200/60 hover:bg-zinc-100 hover:text-zinc-900 font-medium'
+                    ? 'bg-zinc-950 text-white border-zinc-950 shadow-sm shadow-zinc-950/10 z-10 font-bold'
+                    : 'bg-zinc-50 text-zinc-600 border-zinc-200/60 hover:bg-zinc-100 hover:text-zinc-900 hover:border-zinc-300 font-medium'
                 }`}
               >
+                {isActive && (
+                  <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#06B6D4] mr-1.5 align-middle" />
+                )}
                 {category}
               </button>
             );
@@ -169,11 +172,12 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
           )}
 
           {selectedTags.map(tag => (
-            <span key={tag} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-900 text-white text-xs font-mono font-semibold">
+            <span key={tag} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950 text-white text-xs font-mono font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
               #{tag}
               <button
                 onClick={() => handleTagClick(tag)}
-                className="hover:text-red-400 ml-1 text-zinc-300"
+                className="hover:text-red-400 ml-1 text-zinc-400"
                 aria-label={`Remove tag ${tag}`}
               >
                 <X className="w-3 h-3" />
@@ -182,11 +186,11 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
           ))}
 
           {selectedAiTools.map(tool => (
-            <span key={tool} className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-emerald-600 text-white text-xs font-mono font-semibold">
-              <Cpu className="w-3 h-3" /> {tool}
+            <span key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ECFEFF] border border-[#CFFAFE] text-[#0E7490] text-xs font-mono font-semibold">
+              <Cpu className="w-3 h-3 text-[#06B6D4]" /> {tool}
               <button
                 onClick={() => handleAiToolClick(tool)}
-                className="hover:text-zinc-200 ml-1 text-white"
+                className="hover:text-red-500 ml-1 text-[#0891B2]"
                 aria-label={`Remove AI tool filter ${tool}`}
               >
                 <X className="w-3 h-3" />
@@ -196,7 +200,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
 
           <button
             onClick={handleResetAll}
-            className="text-[11px] font-mono font-bold text-zinc-500 hover:text-red-500 underline ml-2 transition-colors"
+            className="text-[11px] font-mono font-bold text-zinc-500 hover:text-[#0891B2] underline ml-2 transition-colors"
           >
             Clear all
           </button>
@@ -298,11 +302,11 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                         aria-pressed={isSelected}
                         className={`text-[10px] font-bold uppercase tracking-tight py-1.5 px-3 rounded-md border transition-all flex items-center gap-1 ${
                           isSelected
-                            ? 'bg-emerald-600 text-white border-emerald-600'
+                            ? 'bg-[#06B6D4] text-zinc-950 border-[#06B6D4] font-bold shadow-sm'
                             : 'bg-zinc-50 text-zinc-700 border-zinc-200/60 hover:bg-zinc-100 hover:border-zinc-300'
                         }`}
                       >
-                        {isSelected && <Check className="w-3 h-3" />}
+                        {isSelected && <Check className="w-3 h-3 stroke-[2.5]" />}
                         {tool}
                       </button>
                     );

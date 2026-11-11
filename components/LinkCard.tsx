@@ -65,12 +65,12 @@ const LinkCard: React.FC<LinkCardProps> = ({ project, index, onTagClick, onAiToo
       whileHover={{ y: -6, transition: { duration: 0.2 } }}
       className="group flex flex-col"
     >
-      <div className="relative h-full bg-white border border-zinc-200/90 rounded-2xl shadow-sm hover:shadow-xl hover:border-black/40 overflow-hidden transition-all duration-300 flex flex-col">
+      <div className="relative h-full bg-white border border-zinc-200/90 rounded-2xl shadow-sm hover:shadow-xl hover:border-[#06B6D4]/40 overflow-hidden transition-all duration-300 flex flex-col">
         {/* Dynamic Badges Container */}
         <div className="absolute top-3.5 left-3.5 z-20 flex flex-wrap items-center gap-1.5 pointer-events-none">
           {isNew && (
-            <span className="bg-black text-white text-[9px] font-black font-mono tracking-widest px-2.5 py-1 rounded-md shadow-md flex items-center gap-1">
-              <Sparkles className="w-2.5 h-2.5 text-amber-400" /> NEW LAUNCH
+            <span className="bg-zinc-950 text-white text-[9px] font-black font-mono tracking-widest px-2.5 py-1 rounded-md shadow-md flex items-center gap-1">
+              <Sparkles className="w-2.5 h-2.5 text-[#06B6D4]" /> NEW LAUNCH
             </span>
           )}
         </div>
@@ -82,9 +82,9 @@ const LinkCard: React.FC<LinkCardProps> = ({ project, index, onTagClick, onAiToo
             onClick={handleCopyLink}
             aria-label={`Copy link for ${title}`}
             title={copied ? "Link Copied!" : "Copy Project URL"}
-            className="p-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-zinc-200 text-zinc-600 hover:text-black hover:bg-white shadow-sm transition-all text-xs"
+            className="p-1.5 rounded-full bg-white/90 backdrop-blur-sm border border-zinc-200 text-zinc-600 hover:text-black hover:border-[#06B6D4]/40 hover:bg-white shadow-sm transition-all text-xs"
           >
-            {copied ? <Check className="w-3.5 h-3.5 text-emerald-600" /> : <Copy className="w-3.5 h-3.5" />}
+            {copied ? <Check className="w-3.5 h-3.5 text-[#06B6D4]" /> : <Copy className="w-3.5 h-3.5" />}
           </button>
         </div>
 
@@ -141,10 +141,10 @@ const LinkCard: React.FC<LinkCardProps> = ({ project, index, onTagClick, onAiToo
                 href={url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="hover:text-zinc-800 transition-colors inline-flex items-center gap-1 group/title"
+                className="hover:text-[#0891B2] transition-colors inline-flex items-center gap-1 group/title"
               >
                 <span>{title}</span>
-                <ArrowUpRight className="w-4 h-4 opacity-0 group-hover/title:opacity-100 transition-opacity flex-shrink-0" />
+                <ArrowUpRight className="w-4 h-4 text-[#06B6D4] opacity-0 group-hover/title:opacity-100 transition-opacity flex-shrink-0" />
               </a>
             </h3>
 
@@ -158,14 +158,14 @@ const LinkCard: React.FC<LinkCardProps> = ({ project, index, onTagClick, onAiToo
             {/* AI Tools line */}
             {aiTools && aiTools.length > 0 && (
               <div className="mt-4 pt-3 border-t border-zinc-100 flex items-center gap-1.5 text-[11px] font-bold text-zinc-800 font-mono tracking-tight">
-                <Cpu className="w-3.5 h-3.5 text-zinc-400 flex-shrink-0" />
+                <Cpu className="w-3.5 h-3.5 text-[#06B6D4] flex-shrink-0" />
                 <span className="text-zinc-500">AI:</span>
                 <div className="flex flex-wrap gap-1">
                   {aiTools.map(tool => (
                     <button
                       key={tool}
                       onClick={() => onAiToolClick && onAiToolClick(tool)}
-                      className="px-1.5 py-0.5 rounded bg-zinc-50 hover:bg-zinc-100 border border-zinc-200 text-[10px] text-zinc-800 font-semibold font-mono transition-colors"
+                      className="px-1.5 py-0.5 rounded bg-[#ECFEFF] hover:bg-[#CFFAFE] border border-[#CFFAFE] text-[10px] text-[#0E7490] font-semibold font-mono transition-colors"
                       title={`Filter by ${tool}`}
                     >
                       {tool}
@@ -181,7 +181,7 @@ const LinkCard: React.FC<LinkCardProps> = ({ project, index, onTagClick, onAiToo
                 <button
                   key={tag}
                   onClick={() => onTagClick && onTagClick(tag)}
-                  className="text-[9px] font-bold text-zinc-500 bg-zinc-50 px-2 py-1 rounded border border-zinc-100 uppercase tracking-tight font-mono hover:bg-zinc-100 hover:text-zinc-950 transition-colors cursor-pointer"
+                  className="text-[9px] font-bold text-zinc-500 bg-zinc-50 px-2 py-1 rounded border border-zinc-100 uppercase tracking-tight font-mono hover:bg-[#ECFEFF] hover:text-[#0E7490] hover:border-[#CFFAFE] transition-colors cursor-pointer"
                   title={`Filter by ${tag}`}
                 >
                   {tag}

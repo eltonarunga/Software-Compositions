@@ -68,13 +68,13 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
           </p>
           <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mt-4 text-[11px] font-semibold text-zinc-600 font-mono">
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-md">
-              <ShieldCheck className="w-3.5 h-3.5 text-emerald-500" /> Software Architecture
+              <ShieldCheck className="w-3.5 h-3.5 text-[#06B6D4]" /> Software Architecture
             </span>
             <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-md">
               <Terminal className="w-3.5 h-3.5 text-zinc-700" /> Clean Code & Systems
             </span>
-            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-zinc-50 border border-zinc-200 rounded-md text-emerald-700 bg-emerald-50/50 border-emerald-100">
-              <Heart className="w-3.5 h-3.5 text-rose-500 fill-rose-500" /> Community-Driven
+            <span className="inline-flex items-center gap-1.5 px-2.5 py-1 bg-[#ECFEFF] border border-[#CFFAFE] text-[#0E7490] rounded-md font-semibold">
+              <Heart className="w-3.5 h-3.5 text-[#06B6D4] fill-[#06B6D4]" /> Community-Driven
             </span>
           </div>
         </div>
@@ -85,10 +85,10 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
         {/* Stat 1: Total projects */}
         <div 
           id="stat-card-total-compositions"
-          className="bg-zinc-900 border border-zinc-800 rounded-2xl p-5 shadow-sm text-white flex flex-col justify-between hover:border-zinc-700 transition-all duration-300"
+          className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 shadow-sm text-white flex flex-col justify-between hover:border-[#06B6D4]/40 transition-all duration-300 group"
         >
           <div>
-            <LayoutGrid className="w-5 h-5 text-zinc-400 mb-3" />
+            <LayoutGrid className="w-5 h-5 text-zinc-400 group-hover:text-[#06B6D4] transition-colors mb-3" />
             <h3 className="text-zinc-400 text-xs font-bold uppercase tracking-widest font-mono">Compositions</h3>
           </div>
           <div className="mt-4">
@@ -100,14 +100,14 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
         {/* Stat 2: AI Enhanced */}
         <div 
           id="stat-card-ai-ecosystem"
-          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-all duration-300"
+          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/50 transition-all duration-300 group"
         >
           <div>
-            <Sparkles className="w-5 h-5 text-amber-500 mb-3" />
+            <Sparkles className="w-5 h-5 text-[#06B6D4] mb-3" />
             <h3 className="text-zinc-500 text-xs font-bold uppercase tracking-widest font-mono">AI Ecosystem</h3>
           </div>
           <div className="mt-4">
-            <span className="text-3xl sm:text-4xl font-extrabold font-display text-zinc-950 leading-none">{aiAidedProjectsCount}</span>
+            <span className="text-3xl sm:text-4xl font-extrabold font-display text-zinc-950 leading-none group-hover:text-[#0891B2] transition-colors">{aiAidedProjectsCount}</span>
             <p className="text-[10px] text-zinc-500 font-mono mt-1">AI Guided Labs</p>
           </div>
         </div>
@@ -115,10 +115,10 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
         {/* Stat 3: Unique AI Tools */}
         <div 
           id="stat-card-tools-mastery"
-          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-all duration-300"
+          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/50 transition-all duration-300 group"
         >
           <div>
-            <Cpu className="w-5 h-5 text-indigo-500 mb-3" />
+            <Cpu className="w-5 h-5 text-zinc-600 group-hover:text-[#06B6D4] transition-colors mb-3" />
             <h3 className="text-zinc-500 text-xs font-bold uppercase tracking-widest font-mono">Tools Mastery</h3>
           </div>
           <div className="mt-4">

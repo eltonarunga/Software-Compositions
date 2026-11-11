@@ -27,26 +27,26 @@ const Header: React.FC<HeaderProps> = ({ activeProfileImage, totalCompositions, 
         initial={{ opacity: 0, scale: 0.9 }}
         animate={{ opacity: 1, scale: 1 }}
         transition={{ delay: 0.2, duration: 0.4 }}
-        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 shadow-sm text-xs font-semibold text-zinc-800 uppercase tracking-widest font-mono mb-6"
+        className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-zinc-50 border border-zinc-200 shadow-sm text-xs font-semibold text-zinc-800 uppercase tracking-widest font-mono mb-6 hover:border-[#06B6D4]/40 transition-colors"
       >
         <span className="relative flex h-2 w-2" aria-hidden="true">
-          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
-          <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500"></span>
+          <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22D3EE] opacity-75"></span>
+          <span className="relative inline-flex rounded-full h-2 w-2 bg-[#06B6D4]"></span>
         </span>
         Software Architect • AI Innovator
       </motion.div>
 
       {/* Avatar Wrapper with Interactive Borders */}
       <div id="avatar-container" className="relative inline-block mb-6 group">
-        <div className="absolute inset-0 bg-gradient-to-r from-zinc-200 to-zinc-400 rounded-full blur-md opacity-40 group-hover:opacity-60 transition-opacity duration-500" />
+        <div className="absolute inset-0 bg-gradient-to-r from-[#06B6D4]/20 via-zinc-200 to-zinc-400 rounded-full blur-md opacity-40 group-hover:opacity-70 transition-opacity duration-500" />
         <img
           id="profile-avatar-img"
           src={activeProfileImage}
           alt="EArunga Profile Avatar"
-          className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border-[3px] border-white ring-2 ring-black shadow-lg object-cover object-center transition-all duration-500 group-hover:rotate-1"
+          className="relative w-28 h-28 sm:w-32 sm:h-32 rounded-full border-[3px] border-white ring-2 ring-zinc-950 group-hover:ring-[#06B6D4] shadow-lg object-cover object-center transition-all duration-500 group-hover:rotate-1"
         />
-        <div className="absolute -bottom-1 -right-1 bg-black text-white p-2 rounded-full shadow-lg border border-white">
-          <Sparkles className="w-4 h-4 text-emerald-400" />
+        <div className="absolute -bottom-1 -right-1 bg-zinc-950 text-white p-2 rounded-full shadow-lg border border-white">
+          <Sparkles className="w-4 h-4 text-[#06B6D4]" />
         </div>
       </div>
 
@@ -116,9 +116,9 @@ const Header: React.FC<HeaderProps> = ({ activeProfileImage, totalCompositions, 
             onClick={onOpenShare}
             aria-label="Share Portfolio and Social Card"
             title="Share Portfolio & Social Card"
-            className="p-2.5 rounded-full bg-black text-white hover:bg-zinc-800 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center group"
+            className="p-2.5 rounded-full bg-zinc-950 text-white hover:bg-zinc-800 hover:border-[#06B6D4]/50 border border-zinc-800 shadow-sm hover:shadow-md transition-all duration-300 flex items-center justify-center group"
           >
-            <Share2 className="w-4 h-4 text-emerald-400 group-hover:scale-115 transition-transform" />
+            <Share2 className="w-4 h-4 text-[#06B6D4] group-hover:scale-110 transition-transform" />
           </button>
         )}
       </nav>
