@@ -11,7 +11,7 @@
   },
   "dependencies": {
     "lucide-react": "^1.17.0",
-    "motion": "^12.40.0",
+    "motion": "^15.0.3",
     "react": "^19.1.1",
     "react-dom": "^19.1.1"
   },
