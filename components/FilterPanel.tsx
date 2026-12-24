@@ -2,6 +2,7 @@ import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { Search, SlidersHorizontal, Tag, Cpu, RefreshCw, X, Check } from 'lucide-react';
 import { SortBy, SortOrder } from '../types';
+import { slugify } from '../utils/format';
 
 interface FilterPanelProps {
   searchTerm: string;
@@ -22,6 +23,10 @@ interface FilterPanelProps {
   sortOrder: SortOrder;
   setSortOrder: (order: SortOrder) => void;
   totalCompositionsCount: number;
+  totalAllCompositionsCount: number;
+  searchInputRef?: React.RefObject<HTMLInputElement | null>;
+  isDetailedFiltersOpen?: boolean;
+  setIsDetailedFiltersOpen?: (open: boolean) => void;
 }
 
 const FilterPanel: React.FC<FilterPanelProps> = ({
@@ -43,9 +48,22 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
   sortOrder,
   setSortOrder,
   totalCompositionsCount,
+  totalAllCompositionsCount,
+  searchInputRef,
+  isDetailedFiltersOpen: controlledDetailsOpen,
+  setIsDetailedFiltersOpen: setControlledDetailsOpen,
 }) => {
-  const [isDetailedFiltersOpen, setIsDetailedFiltersOpen] = useState(false);
+  const [internalDetailsOpen, setInternalDetailsOpen] = useState(false);
   const [tagSearchTerm, setTagSearchTerm] = useState('');
+
+  const isDetailedFiltersOpen = controlledDetailsOpen ?? internalDetailsOpen;
+  const setIsDetailedFiltersOpen = (open: boolean) => {
+    if (setControlledDetailsOpen) {
+      setControlledDetailsOpen(open);
+    } else {
+      setInternalDetailsOpen(open);
+    }
+  };
 
   // Filter tags based on tagSearchTerm
   const filteredTags = useMemo(() => {
@@ -67,25 +85,35 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
       {/* Search Input and Collapsible Button */}
       <div className="flex flex-col md:flex-row gap-4 items-center">
         <div className="relative w-full md:flex-grow">
-          <Search className="absolute inset-y-0 left-3.5 my-auto w-5 h-5 text-zinc-400 pointer-events-none" />
+          <Search className="absolute inset-y-0 left-3.5 my-auto w-5 h-5 text-zinc-400 pointer-events-none" aria-hidden="true" />
           <input
+            ref={searchInputRef}
             id="compositions-search-input"
             type="search"
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
-            placeholder="Search matching projects, frameworks, dentistry tech, or features..."
-            className="w-full bg-zinc-50 hover:bg-zinc-100/60 focus:bg-white border border-zinc-200 rounded-xl pl-11 pr-10 py-3.5 text-sm text-zinc-950 placeholder-zinc-400 focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all font-medium"
+            placeholder="Search projects, categories, AI tools, or tags..."
+            className="w-full bg-zinc-50 hover:bg-zinc-100/60 focus:bg-white border border-zinc-200 rounded-xl pl-11 pr-12 py-3.5 text-sm text-zinc-950 placeholder-zinc-400 focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-all font-medium"
             aria-label="Search software compositions"
           />
-          {searchTerm && (
+          {searchTerm ? (
             <button
-               id="clear-search-btn"
-               onClick={() => setSearchTerm('')}
-               className="absolute inset-y-0 right-3 my-auto w-6 h-6 flex items-center justify-center text-zinc-400 hover:text-black rounded-full transition-colors"
-               aria-label="Clear search input"
+              id="clear-search-btn"
+              type="button"
+              onClick={() => setSearchTerm('')}
+              className="absolute inset-y-0 right-1.5 my-auto w-9 h-9 flex items-center justify-center text-zinc-400 hover:text-zinc-950 rounded-full transition-colors"
+              aria-label="Clear search input"
             >
               <X className="w-4 h-4" />
             </button>
+          ) : (
+            <kbd
+              aria-hidden="true"
+              title="Press / to search"
+              className="hidden sm:inline-flex items-center justify-center absolute inset-y-0 right-3 my-auto h-6 px-2 text-[11px] font-mono font-semibold text-zinc-400 bg-white border border-zinc-200 rounded-md pointer-events-none"
+            >
+              /
+            </kbd>
           )}
         </div>
 
@@ -93,6 +121,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
         <div className="flex items-center gap-3 w-full md:w-auto">
           <button
             id="toggle-more-filters-btn"
+            type="button"
             onClick={() => setIsDetailedFiltersOpen(!isDetailedFiltersOpen)}
             aria-expanded={isDetailedFiltersOpen}
             aria-controls="detailed-filters-section"
@@ -114,8 +143,9 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
           {hasActiveFilters && (
             <button
               id="reset-all-filters-btn"
+              type="button"
               onClick={handleResetAll}
-              className="px-4 py-3.5 text-sm font-semibold rounded-xl border border-zinc-200 text-zinc-700 hover:text-black hover:border-zinc-400 bg-white hover:bg-zinc-50 transition-all flex items-center gap-1.5"
+              className="px-4 py-3.5 text-sm font-semibold rounded-xl border border-zinc-200 text-zinc-700 hover:text-zinc-950 hover:border-zinc-400 bg-white hover:bg-zinc-50 transition-all flex items-center gap-1.5"
               title="Clear all search and filter conditions"
               aria-label="Reset all search and filter conditions"
             >
@@ -133,8 +163,9 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
             const isActive = selectedCategory === category;
             return (
               <button
-                id={`category-filter-btn-${category.toLowerCase().replace(/\s+/g, '-')}`}
+                id={`category-filter-btn-${slugify(category)}`}
                 key={category}
+                type="button"
                 onClick={() => setSelectedCategory(category)}
                 aria-pressed={isActive}
                 className={`relative px-4 py-2 text-xs font-bold rounded-lg uppercase tracking-tight transition-all duration-300 border ${
@@ -159,46 +190,50 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
           <span className="text-[11px] font-mono font-bold text-zinc-400 uppercase tracking-wider mr-1">Active:</span>
           
           {selectedCategory !== 'All' && (
-            <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">
+            <span className="inline-flex items-center gap-1 pl-2.5 pr-1 py-1 rounded-md bg-zinc-100 border border-zinc-200 text-zinc-800 text-xs font-semibold">
               Category: {selectedCategory}
               <button
+                type="button"
                 onClick={() => setSelectedCategory('All')}
-                className="hover:text-red-600 ml-1 text-zinc-400"
+                className="p-0.5 rounded hover:bg-zinc-200 hover:text-red-600 ml-0.5 text-zinc-400 transition-colors"
                 aria-label={`Remove ${selectedCategory} category filter`}
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </span>
           )}
 
           {selectedTags.map(tag => (
-            <span key={tag} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-zinc-950 text-white text-xs font-mono font-semibold">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" />
+            <span key={tag} className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-md bg-zinc-950 text-white text-xs font-mono font-semibold">
+              <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" aria-hidden="true" />
               #{tag}
               <button
+                type="button"
                 onClick={() => handleTagClick(tag)}
-                className="hover:text-red-400 ml-1 text-zinc-400"
+                className="p-0.5 rounded hover:bg-zinc-800 hover:text-red-400 ml-0.5 text-zinc-400 transition-colors"
                 aria-label={`Remove tag ${tag}`}
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </span>
           ))}
 
           {selectedAiTools.map(tool => (
-            <span key={tool} className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-[#ECFEFF] border border-[#CFFAFE] text-[#0E7490] text-xs font-mono font-semibold">
-              <Cpu className="w-3 h-3 text-[#06B6D4]" /> {tool}
+            <span key={tool} className="inline-flex items-center gap-1.5 pl-2.5 pr-1 py-1 rounded-md bg-[#ECFEFF] border border-[#CFFAFE] text-[#0E7490] text-xs font-mono font-semibold">
+              <Cpu className="w-3 h-3 text-[#06B6D4]" aria-hidden="true" /> {tool}
               <button
+                type="button"
                 onClick={() => handleAiToolClick(tool)}
-                className="hover:text-red-500 ml-1 text-[#0891B2]"
+                className="p-0.5 rounded hover:bg-[#CFFAFE] hover:text-red-500 ml-0.5 text-[#0891B2] transition-colors"
                 aria-label={`Remove AI tool filter ${tool}`}
               >
-                <X className="w-3 h-3" />
+                <X className="w-3.5 h-3.5" />
               </button>
             </span>
           ))}
 
           <button
+            type="button"
             onClick={handleResetAll}
             className="text-[11px] font-mono font-bold text-zinc-500 hover:text-[#0891B2] underline ml-2 transition-colors"
           >
@@ -229,6 +264,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                   {selectedTags.length > 0 && (
                     <button 
                       id="clear-tags-btn"
+                      type="button"
                       onClick={handleClearTags} 
                       className="text-[10px] text-zinc-500 hover:text-red-500 font-bold transition-colors"
                     >
@@ -238,14 +274,15 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                 </div>
 
                 <div className="relative">
-                  <Search className="absolute inset-y-0 left-2.5 my-auto w-4 h-4 text-zinc-400 pointer-events-none" />
+                  <Search className="absolute inset-y-0 left-2.5 my-auto w-4 h-4 text-zinc-400 pointer-events-none" aria-hidden="true" />
                   <input
                     id="tag-search-input"
                     type="text"
                     value={tagSearchTerm}
                     onChange={(e) => setTagSearchTerm(e.target.value)}
                     placeholder="Search tags..."
-                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-950 placeholder-zinc-400 focus:ring-1 focus:ring-black focus:border-black transition-colors"
+                    aria-label="Filter available tags"
+                    className="w-full bg-zinc-50 border border-zinc-200 rounded-lg pl-8 pr-3 py-1.5 text-xs text-zinc-950 placeholder-zinc-400 focus:ring-2 focus:ring-[#06B6D4]/30 focus:border-[#06B6D4] transition-colors"
                   />
                 </div>
 
@@ -254,16 +291,18 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                     const isSelected = selectedTags.includes(tag);
                     return (
                       <button
-                        id={`filter-tag-chip-${tag.toLowerCase().replace(/\s+/g, '-')}`}
+                        id={`filter-tag-chip-${slugify(tag)}`}
                         key={tag}
+                        type="button"
                         onClick={() => handleTagClick(tag)}
                         aria-pressed={isSelected}
-                        className={`text-[10px] font-bold uppercase tracking-tight py-1 px-2.5 rounded-md border transition-all ${
+                        className={`inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-tight py-1 px-2.5 rounded-md border transition-all ${
                           isSelected
-                            ? 'bg-black text-white border-black'
+                            ? 'bg-zinc-950 text-white border-zinc-950'
                             : 'bg-zinc-50 text-zinc-600 border-zinc-200/60 hover:bg-zinc-100 hover:border-zinc-300'
                         }`}
                       >
+                        {isSelected && <span className="w-1.5 h-1.5 rounded-full bg-[#06B6D4]" aria-hidden="true" />}
                         {tag}
                       </button>
                     );
@@ -283,6 +322,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                   {selectedAiTools.length > 0 && (
                     <button 
                       id="clear-ai-tools-btn"
+                      type="button"
                       onClick={handleClearAiTools} 
                       className="text-[10px] text-zinc-500 hover:text-red-500 font-bold transition-colors"
                     >
@@ -291,13 +331,14 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
                   )}
                 </div>
 
-                <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto">
+                <div className="flex flex-wrap gap-1.5 max-h-48 overflow-y-auto tags-scrollbar pr-1">
                   {allAiTools.map((tool) => {
                     const isSelected = selectedAiTools.includes(tool);
                     return (
                       <button
-                        id={`filter-ai-tool-chip-${tool.toLowerCase().replace(/\s+/g, '-')}`}
+                        id={`filter-ai-tool-chip-${slugify(tool)}`}
                         key={tool}
+                        type="button"
                         onClick={() => handleAiToolClick(tool)}
                         aria-pressed={isSelected}
                         className={`text-[10px] font-bold uppercase tracking-tight py-1.5 px-3 rounded-md border transition-all flex items-center gap-1 ${
@@ -322,8 +363,12 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
       {/* Sorting panel */}
       <div id="sorting-footer-bar" className="mt-5 pt-4 border-t border-zinc-100 flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Dynamic Items Counter */}
-        <div id="compositions-counter-display" className="text-xs text-zinc-500 font-mono text-center sm:text-left">
-          Showing <span className="font-bold text-zinc-950 font-sans text-sm">{totalCompositionsCount}</span> of <span className="font-semibold text-zinc-700 font-sans">{totalCompositionsCount}</span> visual compositions
+        <div
+          id="compositions-counter-display"
+          aria-live="polite"
+          className="text-xs text-zinc-500 font-mono text-center sm:text-left"
+        >
+          Showing <span className="font-bold text-zinc-950 font-sans text-sm">{totalCompositionsCount}</span> of <span className="font-semibold text-zinc-700 font-sans">{totalAllCompositionsCount}</span> visual compositions
         </div>
 
         {/* Interactive Sorting Controls */}
@@ -333,6 +378,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
             <div className="inline-flex rounded-lg border border-zinc-200 p-0.5 bg-zinc-50">
               <button
                 id="sort-by-date-btn"
+                type="button"
                 onClick={() => setSortBy('id')}
                 aria-pressed={sortBy === 'id' || sortBy === null}
                 className={`px-3 py-1 text-xs font-bold rounded-md uppercase tracking-tighter transition-all ${
@@ -345,6 +391,7 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
               </button>
               <button
                 id="sort-by-title-btn"
+                type="button"
                 onClick={() => setSortBy('title')}
                 aria-pressed={sortBy === 'title'}
                 className={`px-3 py-1 text-xs font-bold rounded-md uppercase tracking-tighter transition-all ${
@@ -361,12 +408,13 @@ const FilterPanel: React.FC<FilterPanelProps> = ({
           <div className="flex items-center gap-1.5">
             <button
               id="sort-order-toggle-btn"
+              type="button"
               onClick={() => setSortOrder(sortOrder === 'asc' ? 'desc' : 'asc')}
               className="px-3 py-1.5 rounded-lg border border-zinc-200 hover:border-zinc-400 hover:bg-zinc-50 transition-all font-mono uppercase text-[10px] tracking-wider flex items-center gap-1"
               aria-label={`Toggle sort order, current is ${sortOrder === 'asc' ? 'ascending' : 'descending'}`}
             >
               <span>{sortOrder === 'asc' ? 'Ascending' : 'Descending'}</span>
-              <span className="text-zinc-400">⇅</span>
+              <span className="text-zinc-400" aria-hidden="true">⇅</span>
             </button>
           </div>
         </div>

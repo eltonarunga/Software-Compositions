@@ -1,91 +1,99 @@
-# Software Compositions - A Vibe-Coded Link Tree
+# Software Compositions by EArunga
 
-A stylish, interactive link tree showcasing a collection of vibe-coded software projects. This application presents each project as a visually appealing card and provides powerful tools for searching, sorting, and filtering the collection.
+A curated, interactive portfolio showcasing full-stack applications, AI prototypes, Gemini Canvas apps, and Web3 architectures by **Elton Arunga**. Designed around a calm light grayscale canvas with restrained cyan-mint (`#06B6D4`) accents defined in [`design.md`](./design.md).
 
-**[Live Demo](https://your-live-demo-url-here.com)**
+## Features
 
-![Software Compositions Screenshot](./screenshot.png)
-*(Add a screenshot of the application here)*
+- **Categorized & Flat Gallery Views**: Automatically groups compositions by domain when browsing `All`, and switches cleanly to a sortable grid when searching or filtering.
+- **Multi-Field Search & Keyboard Shortcut**: Press `/` from anywhere to jump to search. Matches across titles, descriptions, categories, tags, and AI tools with token-based matching and subsequence fuzzy matching on structured fields.
+- **Shareable Filter State (URL Sync)**: Active search queries, categories, tags, AI tools, and sort options stay synchronized with the URL query string so filtered views can be bookmarked or shared.
+- **Interactive Portfolio Stats**: Bento overview cards jump directly to live compositions, toggle AI-guided labs, open the AI engines/tools panel, or reset to grouped category browsing.
+- **Polished Project Cards**: Includes domain labels, accurate recent-launch badges, accessible copy-link feedback with clipboard fallback, monochrome-to-color hover artwork, and quick tag/tool filtering.
+- **Social Share & Legal Modals**: Built on a shared accessible dialog component with Escape handling, focus management, and scroll locking.
+- **Accessibility & Motion Preferences**: Includes a skip-to-content link, `:focus-visible` cyan-mint focus rings, live region announcements, and global reduced-motion support (`MotionConfig` + `prefers-reduced-motion`).
 
-## ✨ Features
+## Tech Stack
 
-- **Interactive Project Showcase**: Displays projects in a clean, grid-based layout with unique, programmatically generated background art for each card.
-- **Dynamic Search**: Instantly search through project titles and descriptions with a debounced, fuzzy search algorithm for a smooth user experience.
-- **Advanced Filtering**:
-  - Filter projects by one or more **tags**.
-  - Filter projects by **category**.
-  - Search for specific tags to easily find relevant filters.
-- **Flexible Sorting**:
-  - Sort projects by **Date Added** (default) or **Title**.
-  - Toggle between **Ascending** and **Descending** order.
-- **Responsive Design**: A fully responsive interface that looks and works great on desktops, tablets, and mobile devices.
-- **Modern UI/UX**: Built with a sleek dark theme, subtle animations, and blur effects for a polished, professional feel.
-- **Accessibility**: ARIA attributes and semantic HTML are used to ensure the application is accessible to all users.
+- **React 19** & **TypeScript 5.8**
+- **Vite 6** (development server and production bundler)
+- **Motion (`motion/react`)** for fluid transitions and reduced-motion support
+- **Lucide React** for UI icons
+- **Tailwind CSS** (loaded via CDN in `index.html`) + CSS custom properties in `index.css`
+- **Typography**: `Space Grotesk`, `Inter`, and `JetBrains Mono`
 
-## 🚀 Tech Stack
-
-This project is built with modern frontend technologies and leverages a zero-build setup for rapid development.
-
-- **[React](https://reactjs.org/)**: A JavaScript library for building user interfaces.
-- **[TypeScript](https://www.typescriptlang.org/)**: A typed superset of JavaScript that compiles to plain JavaScript.
-- **[Tailwind CSS](https://tailwindcss.com/)**: A utility-first CSS framework for rapid UI development.
-- **No Build Tools**: The project uses ES Modules (ESM) and imports dependencies directly from a CDN (`esm.sh`), eliminating the need for complex build configurations like Webpack or Vite.
-
-## 🛠️ Getting Started
-
-To run this project locally, follow these simple steps.
+## Getting Started
 
 ### Prerequisites
 
-You need a modern web browser and a local web server to run this project effectively (to avoid potential file path issues).
+- **Node.js 22+** and **npm**
 
-### Installation & Setup
+### Local Development
 
-1.  **Clone the repository:**
-    ```bash
-    git clone https://github.com/your-username/software-compositions.git
-    cd software-compositions
-    ```
+1. **Install dependencies:**
+   ```bash
+   npm ci
+   ```
 
-2.  **Serve the application:**
-    Since this project has no build step, you just need to serve the `index.html` file. You can use any simple static file server. Here are a couple of popular options:
+2. **Start the dev server:**
+   ```bash
+   npm run dev
+   ```
 
-    - **Using `npx serve` (requires Node.js):**
-      ```bash
-      npx serve .
-      ```
+3. **Type-check:**
+   ```bash
+   npm run lint
+   ```
 
-    - **Using Python's built-in HTTP server:**
-      - If you have Python 3:
-        ```bash
-        python3 -m http.server
-        ```
-      - If you have Python 2:
-        ```bash
-        python -m SimpleHTTPServer
-        ```
+4. **Build for production:**
+   ```bash
+   npm run build
+   ```
 
-3.  **Open in your browser:**
-    Navigate to the URL provided by your local server (e.g., `http://localhost:3000` or `http://localhost:8000`).
+5. **Preview the production build locally:**
+   ```bash
+   npm run preview
+   ```
 
-## 📁 Project Structure
+## Project Structure
 
-```
+```text
 .
+├── .github/
+│   ├── dependabot.yml
+│   └── workflows/
+│       └── repository-health.yml   # CI check (npm ci, lint, build)
 ├── components/
-│   └── LinkCard.tsx      # React component for individual project cards
-├── App.tsx               # Main application component
-├── constants.ts          # Static project data and image generation logic
-├── index.html            # The main HTML file
-├── index.tsx             # The entry point for the React application
-├── metadata.json         # Application metadata
-└── types.ts              # TypeScript type definitions
+│   ├── AboutStatsBento.tsx         # Profile card and interactive portfolio stats
+│   ├── FilterPanel.tsx             # Search, category pills, tags/AI filters, sorting
+│   ├── Header.tsx                  # Hero header, avatar, and social links
+│   ├── LinkCard.tsx                # Memoized composition card with copy & domain pill
+│   ├── Modal.tsx                   # Shared accessible dialog primitive
+│   ├── PrivacyModal.tsx            # Privacy policy modal
+│   ├── SocialShareModal.tsx        # Share card & social links modal
+│   └── TermsModal.tsx              # Terms of service modal
+├── public/
+│   ├── favicon.svg
+│   ├── og-image.jpg
+│   └── og-image.svg
+├── utils/
+│   └── format.ts                   # Date parsing/formatting, slugify, domain, clipboard helpers
+├── App.tsx                         # Main state, URL sync, keyboard shortcuts, layout
+├── constants.ts                    # Curated project catalog and SVG artwork generator
+├── design.md                       # Grayscale + cyan-mint (#06B6D4) design system
+├── index.css                       # Design tokens, skip-link, scrollbars, reduced motion
+├── index.html                      # Metadata, structured data, fonts, Tailwind CDN
+├── index.tsx                       # React entry point
+├── metadata.json                   # Platform metadata
+├── types.ts                        # Shared TypeScript interfaces and types
+└── vite.config.ts                  # Vite configuration
 ```
 
-## 🤝 Contributing
+## Links
 
-Contributions, issues, and feature requests are welcome! Feel free to check the [issues page](https://github.com/your-username/software-compositions/issues) for open issues or to create a new one.
+- **GitHub**: [https://github.com/eltonarunga](https://github.com/eltonarunga)
+- **LinkedIn**: [https://www.linkedin.com/in/elton-arunga-80405811b/](https://www.linkedin.com/in/elton-arunga-80405811b/)
+- **X / Twitter**: [https://x.com/E_Arunga](https://x.com/E_Arunga)
 
-## 📄 License
+## License
 
-This project is licensed under the MIT License.
+MIT License

@@ -5,10 +5,23 @@ import { Cpu, LayoutGrid, Sparkles, ShieldCheck, Terminal, Heart } from 'lucide-
 
 interface AboutStatsBentoProps {
   activeProfileImage: string;
+  onAvatarError?: () => void;
   projects: Project[];
+  onTotalClick?: () => void;
+  onAiEcosystemClick?: () => void;
+  onToolsClick?: () => void;
+  onCategoriesClick?: () => void;
 }
 
-const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, projects }) => {
+const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({
+  activeProfileImage,
+  onAvatarError,
+  projects,
+  onTotalClick,
+  onAiEcosystemClick,
+  onToolsClick,
+  onCategoriesClick,
+}) => {
   // Compute Stats
   const totalProjects = projects.length;
   
@@ -53,7 +66,8 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
           <img 
             id="bento-avatar-img"
             src={activeProfileImage} 
-            alt="Elton Arunga" 
+            alt="Elton Arunga"
+            onError={onAvatarError}
             className="w-24 h-24 sm:w-28 sm:h-28 rounded-2xl border border-zinc-200 object-cover shadow-sm transition-transform duration-500 group-hover:scale-105"
           />
         </div>
@@ -83,64 +97,72 @@ const AboutStatsBento: React.FC<AboutStatsBentoProps> = ({ activeProfileImage, p
       {/* Right Bento: Professional Stats Dashboard (Col 5) */}
       <div id="stats-grid" className="lg:col-span-5 grid grid-cols-2 gap-4">
         {/* Stat 1: Total projects */}
-        <div 
+        <button 
           id="stat-card-total-compositions"
-          className="bg-zinc-950 border border-zinc-800 rounded-2xl p-5 shadow-sm text-white flex flex-col justify-between hover:border-[#06B6D4]/40 transition-all duration-300 group"
+          type="button"
+          onClick={onTotalClick}
+          className="text-left w-full bg-zinc-950 border border-zinc-800 rounded-2xl p-5 shadow-sm text-white flex flex-col justify-between hover:border-[#06B6D4]/50 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer"
         >
           <div>
-            <LayoutGrid className="w-5 h-5 text-zinc-400 group-hover:text-[#06B6D4] transition-colors mb-3" />
+            <LayoutGrid className="w-5 h-5 text-zinc-400 group-hover:text-[#06B6D4] transition-colors mb-3" aria-hidden="true" />
             <h3 className="text-zinc-400 text-xs font-bold uppercase tracking-widest font-mono">Compositions</h3>
           </div>
           <div className="mt-4">
             <span className="text-3xl sm:text-4xl font-extrabold font-display leading-none">{totalProjects}</span>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">Live Applications</p>
+            <p className="text-[10px] text-zinc-400 font-mono mt-1">View All Live Apps</p>
           </div>
-        </div>
+        </button>
 
         {/* Stat 2: AI Enhanced */}
-        <div 
+        <button 
           id="stat-card-ai-ecosystem"
-          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/50 transition-all duration-300 group"
+          type="button"
+          onClick={onAiEcosystemClick}
+          className="text-left w-full bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/60 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer"
         >
           <div>
-            <Sparkles className="w-5 h-5 text-[#06B6D4] mb-3" />
+            <Sparkles className="w-5 h-5 text-[#06B6D4] mb-3" aria-hidden="true" />
             <h3 className="text-zinc-500 text-xs font-bold uppercase tracking-widest font-mono">AI Ecosystem</h3>
           </div>
           <div className="mt-4">
             <span className="text-3xl sm:text-4xl font-extrabold font-display text-zinc-950 leading-none group-hover:text-[#0891B2] transition-colors">{aiAidedProjectsCount}</span>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">AI Guided Labs</p>
+            <p className="text-[10px] text-zinc-500 font-mono mt-1">Filter AI Labs</p>
           </div>
-        </div>
+        </button>
 
         {/* Stat 3: Unique AI Tools */}
-        <div 
+        <button 
           id="stat-card-tools-mastery"
-          className="bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/50 transition-all duration-300 group"
+          type="button"
+          onClick={onToolsClick}
+          className="text-left w-full bg-white/80 backdrop-blur-md border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/60 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer"
         >
           <div>
-            <Cpu className="w-5 h-5 text-zinc-600 group-hover:text-[#06B6D4] transition-colors mb-3" />
+            <Cpu className="w-5 h-5 text-zinc-600 group-hover:text-[#06B6D4] transition-colors mb-3" aria-hidden="true" />
             <h3 className="text-zinc-500 text-xs font-bold uppercase tracking-widest font-mono">Tools Mastery</h3>
           </div>
           <div className="mt-4">
             <span className="text-3xl sm:text-4xl font-extrabold font-display text-zinc-950 leading-none">{aiToolsCount}</span>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">Different AI Engines</p>
+            <p className="text-[10px] text-zinc-500 font-mono mt-1">Explore AI Engines</p>
           </div>
-        </div>
+        </button>
 
         {/* Stat 4: Unique categories */}
-        <div 
+        <button 
           id="stat-card-categories"
-          className="bg-zinc-50 border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-zinc-300 transition-all duration-300"
+          type="button"
+          onClick={onCategoriesClick}
+          className="text-left w-full bg-zinc-50 border border-zinc-200 rounded-2xl p-5 shadow-sm flex flex-col justify-between hover:border-[#06B6D4]/60 hover:-translate-y-0.5 transition-all duration-300 group cursor-pointer"
         >
           <div>
-            <LayoutGrid className="w-5 h-5 text-zinc-700 mb-3" />
+            <LayoutGrid className="w-5 h-5 text-zinc-700 group-hover:text-[#06B6D4] transition-colors mb-3" aria-hidden="true" />
             <h3 className="text-zinc-600 text-xs font-bold uppercase tracking-widest font-mono">Categories</h3>
           </div>
           <div className="mt-4">
             <span className="text-3xl sm:text-4xl font-extrabold font-display text-zinc-950 leading-none">{uniqueCategories}</span>
-            <p className="text-[10px] text-zinc-500 font-mono mt-1">Bespoke Domains</p>
+            <p className="text-[10px] text-zinc-500 font-mono mt-1">Browse Domains</p>
           </div>
-        </div>
+        </button>
       </div>
     </motion.section>
   );
