@@ -361,17 +361,6 @@ export const PROJECTS: Project[] = [
     createdAt: '2023-11-18',
   },
   {
-    id: 12,
-    title: 'Kazira.io Job Disruption Scanner (Opal)',
-    description: 'An innovative agent built on the Opal platform, designed for intelligent task automation and assistance.',
-    imageUrl: getImageForIndex(3),
-    url: 'https://opal.withgoogle.com/?flow=drive:/1g5EsPt18QZYsNAcaE1f9KgmCnWOQEvin&shared&mode=app',
-    aiTools: ['Opal'],
-    tags: ['AI', 'Agent', 'Opal', 'Automation'],
-    category: 'AI/ML',
-    createdAt: '2023-10-10',
-  },
-  {
     id: 13,
     title: 'AgriProof X',
     description: 'A comprehensive agricultural platform that combines AI, blockchain, and DeFi to empower farmers with asset verification, intelligent farming assistance, microfinance access, supply chain tracking, and a community marketplace.',
