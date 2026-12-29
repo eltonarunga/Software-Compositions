@@ -54,6 +54,13 @@ A curated, interactive portfolio showcasing full-stack applications, AI prototyp
    npm run preview
    ```
 
+6. **Check external links:**
+   ```bash
+   npx playwright install chromium
+   npm run check:links
+   ```
+   The checker classifies each URL as OK, RESTRICTED, UNCLEAR, or DEAD. Restricted and unclear results are reported and kept. Dead links fail the command. A weekly GitHub Action runs the same check and does not block merges.
+
 ## Project Structure
 
 ```text
@@ -61,6 +68,7 @@ A curated, interactive portfolio showcasing full-stack applications, AI prototyp
 ├── .github/
 │   ├── dependabot.yml
 │   └── workflows/
+│       ├── link-check.yml          # Weekly non-blocking external link check
 │       └── repository-health.yml   # CI check (npm ci, lint, build)
 ├── components/
 │   ├── AboutStatsBento.tsx         # Profile card and interactive portfolio stats
@@ -75,6 +83,8 @@ A curated, interactive portfolio showcasing full-stack applications, AI prototyp
 │   ├── favicon.svg
 │   ├── og-image.jpg
 │   └── og-image.svg
+├── scripts/
+│   └── check-links.mjs             # External URL checker used by npm run check:links
 ├── utils/
 │   └── format.ts                   # Date parsing/formatting, slugify, domain, clipboard helpers
 ├── App.tsx                         # Main state, URL sync, keyboard shortcuts, layout
